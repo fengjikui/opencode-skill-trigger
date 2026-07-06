@@ -24,7 +24,7 @@
   "author": "mengfanbo123",
   "repository": {
     "type": "git",
-    "url": "https://github.com/mengfanbo123/opencode-skill-trigger"
+    "url": "git+https://github.com/mengfanbo123/opencode-skill-trigger.git"
   },
   "homepage": "https://github.com/mengfanbo123/opencode-skill-trigger#readme",
   "bugs": {
