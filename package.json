@@ -1,0 +1,36 @@
+{
+  "name": "@mingxy/opencode-skill-trigger",
+  "version": "0.1.0",
+  "description": "OpenCode plugin that whispers skill suggestions and memory reminders into user messages",
+  "type": "module",
+  "main": "plugin.js",
+  "files": [
+    "plugin.js",
+    "config.json",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "echo \"no tests yet\""
+  },
+  "keywords": [
+    "opencode",
+    "plugin",
+    "skill",
+    "trigger",
+    "whisper",
+    "memory"
+  ],
+  "license": "MIT",
+  "author": "mengfanbo123",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mengfanbo123/opencode-skill-trigger"
+  },
+  "homepage": "https://github.com/mengfanbo123/opencode-skill-trigger#readme",
+  "bugs": {
+    "url": "https://github.com/mengfanbo123/opencode-skill-trigger/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

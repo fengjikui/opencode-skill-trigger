@@ -1,0 +1,84 @@
+{
+  "debug": false,
+  "skills": [
+    {
+      "skill": "grilling",
+      "keywords": ["靠谱吗", "你确定", "再想想", "有问题吗", "挑毛病", "审视", "觉得呢", "为啥这样", "站得住", "经得起", "漏洞", "压力测试", "grilling"]
+    },
+    {
+      "skill": "grill-with-docs",
+      "keywords": ["审方案", "设计审查", "建adr", "写决策", "记架构决策", "grill-with-docs"]
+    },
+    {
+      "skill": "grill-me",
+      "keywords": ["纯讨论", "不碰代码", "光聊", "只讨论", "grill-me"]
+    },
+    {
+      "skill": "to-prd",
+      "keywords": ["写需求", "需求文档", "prd", "整理需求", "规格说明", "需求规格"]
+    },
+    {
+      "skill": "to-issues",
+      "keywords": ["拆任务", "拆issue", "分解", "分活", "列任务", "排任务", "to-issues"]
+    },
+    {
+      "skill": "implement",
+      "keywords": ["搞一下", "弄下", "写下", "做下", "帮我写", "动手", "开搞", "写一下", "实现", "编码", "写代码"]
+    },
+    {
+      "skill": "triage",
+      "keywords": ["分类bug", "审pr", "外来需求", "这个归谁", "分诊", "归类", "triage"]
+    },
+    {
+      "skill": "code-review",
+      "keywords": ["看看代码", "帮我审", "这段咋样", "瞅瞅代码", "过一遍代码", "扫一眼代码", "审下代码", "review", "代码审查"]
+    },
+    {
+      "skill": "improve-codebase-architecture",
+      "keywords": ["重构", "架构改进", "屎山", "深化", "代码太烂", "结构乱", "改架构", "优化结构"]
+    },
+    {
+      "skill": "remove-ai-slops",
+      "keywords": ["slop", "deslop", "ai代码味", "清理ai", "去ai味", "ai写的", "太啰嗦"]
+    },
+    {
+      "skill": "handoff",
+      "keywords": ["交接", "换session", "context爆", "上下文满了", "转手", "移交", "handoff"]
+    },
+    {
+      "skill": "prototype",
+      "keywords": ["原型", "验证可行性", "先试试", "demo一下", "试做", "throwaway", "prototype"]
+    },
+    {
+      "skill": "domain-modeling",
+      "keywords": ["领域模型", "术语表", "统一语言", "概念梳理", "名词对齐", "domain model"]
+    },
+    {
+      "skill": "diagnosing-bugs",
+      "keywords": ["报错", "为啥错", "不工作", "挂了", "崩了", "出问题", "不对劲", "异常", "失败", "跑不通", "debug", "排查", "诊断", "根因", "为什么报错"]
+    },
+    {
+      "skill": "research",
+      "keywords": ["查下", "搞明白", "看看是啥", "了解下", "摸清楚", "查清楚", "调研", "研究", "research"]
+    },
+    {
+      "skill": "codebase-design",
+      "keywords": ["模块设计", "接口设计", "怎么拆模块", "模块边界", "deep module", "seam"]
+    },
+    {
+      "skill": "teach",
+      "keywords": ["教我", "学这个", "讲解", "教学", "讲讲", "解释下", "啥原理", "teach"]
+    },
+    {
+      "skill": "writing-great-skills",
+      "keywords": ["写skill", "创建skill", "skill怎么写", "改skill", "skill优化"]
+    },
+    {
+      "skill": "setup-matt-pocock-skills",
+      "keywords": ["setup-matt", "初始化skills", "配置issue tracker", "配下环境"]
+    }
+  ],
+  "whisper": {
+    "prompt": "涉及项目历史、技术决策、师尊偏好、踩坑经验时，先memory_search再回答。闲聊问候跳过。"
+  }
+}
