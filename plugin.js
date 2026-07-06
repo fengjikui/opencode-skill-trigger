@@ -8,22 +8,45 @@
  * docs/adr/0001 for injection mechanism decision.
  */
 
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync, mkdirSync, copyFileSync } from "node:fs";
 import { join, dirname } from "node:path";
+import { homedir } from "node:os";
 import { fileURLToPath } from "node:url";
+import { log } from "./logger.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
+const USER_CONFIG_DIR = join(homedir(), ".config", "opencode", "skill-trigger");
+const USER_CONFIG_PATH = join(USER_CONFIG_DIR, "config.json");
+const BUNDLED_CONFIG_PATH = join(__dirname, "config.json");
+
 // ── Config loading ──────────────────────────────────────────────────
 
 function loadConfig() {
-  const configPath = join(__dirname, "config.json");
+  // 1. 用户config存在 → 读它
+  if (existsSync(USER_CONFIG_PATH)) {
+    try {
+      return JSON.parse(readFileSync(USER_CONFIG_PATH, "utf-8"));
+    } catch (err) {
+      log("ERROR", `user config parse failed: ${err?.message || err}, falling back to bundled`);
+    }
+  } else {
+    // 2. 不存在 → 初始化（mkdir + copy包内默认）
+    try {
+      mkdirSync(USER_CONFIG_DIR, { recursive: true });
+      copyFileSync(BUNDLED_CONFIG_PATH, USER_CONFIG_PATH);
+      log("INFO", `initialized user config at ${USER_CONFIG_PATH}`);
+    } catch (err) {
+      log("WARN", `failed to initialize user config: ${err?.message || err}, using bundled`);
+    }
+  }
+
+  // 3. fallback → 读包内默认config
   try {
-    const raw = readFileSync(configPath, "utf-8");
-    return JSON.parse(raw);
+    return JSON.parse(readFileSync(BUNDLED_CONFIG_PATH, "utf-8"));
   } catch (err) {
-    console.error("[skill-trigger] Failed to load config.json:", err?.message || err);
+    log("ERROR", `bundled config load failed: ${err?.message || err}`);
     return { skills: [], whisper: { prompt: "" }, skillHint: {}, debug: false };
   }
 }
@@ -116,10 +139,10 @@ const SkillTriggerPlugin = async (_input) => {
         });
 
         if (config.debug) {
-          console.log("[skill-trigger] injected:", injection);
+          log("DEBUG", `injected: ${injection}`);
         }
       } catch (err) {
-        console.error("[skill-trigger] hook error:", err?.message || err);
+        log("ERROR", `hook error: ${err?.message || err}`);
       }
     },
   };
